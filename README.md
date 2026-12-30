@@ -85,6 +85,18 @@ cmake --build build-vision -j"$(nproc)"
 
 ---
 
+## Model Downloads
+
+Download from Hugging Face: [`unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF`](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) into a single folder (e.g. `./models/nemochonk-nano-ud-q4kxl/`):
+
+- **Main model (`UD-Q4_K_XL`, `~50.6 GiB`):** `NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf` + `...-00002-of-00002.gguf`
+- **MTP draft head (`~3.3 GiB`, required for `100+ tok/s`):** `mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf`
+- **Vision projector (`~3.2 GiB`, optional):** `mmproj-BF16.gguf`
+
+*(No starter `.eprof` file is required — `nemochonk-live.eprof` starts cold and warms up automatically over your first few chats, flushing updated expert heat counts on shutdown. Optional `DRAFT_VOCAB` and `STRATA_NC_EAGLE3` are off/commented out by default so first launch works out of the box.)*
+
+---
+
 ## Quick Start (`1× P100`)
 
 ```bash
